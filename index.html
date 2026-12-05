@@ -394,6 +394,8 @@ async function demarrer(){
     const hRef=db.doc("config/hosts"); let h=await hRef.get();
     if(!h.exists && /[?&]regie\b/.test(location.search)){ await hRef.set({uids:[uid]}); h=await hRef.get(); }
     S.owner=!!(h.exists && (h.data().uids||[]).includes(uid));
+    if(!S.owner && /[?&]regie\b/.test(location.search)) setTimeout(()=>toast("La régie est déjà attribuée à un autre appareil."),1500);
+    hRef.onSnapshot(d=>{ const o=!!(d.exists && (d.data().uids||[]).includes(uid)); if(o!==S.owner){ S.owner=o; if(o) toast("Tu es l'animatrice : l'onglet Régie est apparu 🎬"); render(); } },()=>{});
   }catch(e){ S.owner=false; }
   S.mode="live"; S.uid=uid; dbRef=db; meRef=db.doc("players/"+uid); gameRef=db.doc("game/state");
   const lent=setTimeout(()=>{S.chargeLent=true;render()},10000);
