@@ -248,7 +248,37 @@ details.section summary{cursor:pointer;list-style:none}
 details.section summary::-webkit-details-marker{display:none}
 details.section summary::after{content:" +";color:var(--or)}
 details.section[open] summary::after{content:" –"}
-@media (prefers-reduced-motion:reduce){.feuille,.toast{animation:none}.live{animation:none}}
+/* Hina, Miss France 2026 : la guide de la soirée. Elle monte du bas de l'écran, respire, sa couronne scintille, ses mots s'écrivent un à un. */
+.hina{position:fixed;z-index:24;left:0;right:0;bottom:calc(38px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none}
+.hina>div{display:flex;align-items:flex-end;width:100%;max-width:640px;padding-inline:max(6px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-right,0px));pointer-events:auto;cursor:pointer;animation:hinaMonte .75s cubic-bezier(.22,1.35,.4,1) both}
+.hina.sort>div{animation:hinaDescend .38s ease-in forwards}
+.perso{position:relative;flex:none;height:min(34vh,250px)}
+.perso img{height:100%;width:auto;display:block;filter:drop-shadow(0 10px 28px rgba(0,0,0,.55));transform-origin:50% 100%;animation:respire 3.6s ease-in-out infinite}
+.perso .eclat{position:absolute;color:#fff;font-size:13px;line-height:1;text-shadow:0 0 8px #fff,0 0 14px var(--or);animation:scintille 2.2s ease-in-out infinite;pointer-events:none}
+.perso .eclat:nth-of-type(1){top:1%;left:38%}.perso .eclat:nth-of-type(2){top:5%;left:60%;animation-delay:.7s;font-size:10px}.perso .eclat:nth-of-type(3){top:-1%;left:50%;animation-delay:1.4s;font-size:15px}
+.bulle{position:relative;flex:0 1 250px;margin-top:16px;margin-left:-4px;background:var(--ivoire);color:var(--nuit);border-radius:18px;padding:11px 14px 9px;font-size:14px;line-height:1.45;box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 0 1px rgba(217,180,106,.6);max-width:250px;min-width:0;animation:bulle .45s .4s cubic-bezier(.2,1.5,.4,1) both;transform-origin:0 30%}
+.bulle::before{content:"";position:absolute;left:-6px;top:24px;width:13px;height:13px;background:var(--ivoire);transform:rotate(45deg);border-radius:2px;box-shadow:-1px 1px 0 rgba(217,180,106,.6)}
+.bulle .signe{display:block;font-family:var(--f-script);font-size:24px;line-height:1;color:var(--royal-2);margin-bottom:2px}
+.bulle .signe small{white-space:nowrap;font-family:var(--f-ui);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#b48a3c;margin-left:6px;font-weight:700}
+.bulle p{margin:0}.bulle b{color:var(--royal)}
+.bulle .ferme{display:block;font-size:10.5px;color:#7a7f99;margin-top:6px}
+.mot{display:inline-block;opacity:0;animation:mot .28s ease-out forwards}
+.hina-accueil{display:flex;align-items:flex-start;justify-content:center;width:100%;text-align:left;margin-block:-6px -4px}
+.hina-accueil .perso{height:230px}
+.hina .bulle{margin:0 0 calc(40px + env(safe-area-inset-bottom,0px)) -4px;font-size:13.5px}
+.hina .bulle::before{top:auto;bottom:26px}
+.hina-sacre{display:flex;flex-direction:column;align-items:center;gap:8px}
+.hina-sacre .perso{height:200px;animation:hinaMonte .9s cubic-bezier(.22,1.3,.4,1) both}
+.hina-sacre .perso img{-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
+.hina-sacre .eclat:nth-of-type(1){top:66%;left:30%}.hina-sacre .eclat:nth-of-type(2){top:70%;left:68%}.hina-sacre .eclat:nth-of-type(3){top:62%;left:50%}
+.hina-sacre q{font-family:var(--f-display);font-style:italic;font-size:19px;color:var(--ivoire);max-width:300px}
+@keyframes hinaMonte{from{transform:translateY(110%)}to{transform:none}}
+@keyframes hinaDescend{to{transform:translateY(118%)}}
+@keyframes respire{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(.8deg)}}
+@keyframes bulle{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes mot{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes scintille{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(60deg)}}
+@media (prefers-reduced-motion:reduce){.feuille,.toast{animation:none}.live{animation:none}.hina>div,.hina.sort>div,.perso img,.perso .eclat,.bulle,.mot,.hina-sacre .perso{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -260,6 +290,7 @@ details.section[open] summary::after{content:" –"}
 </div>
 <nav class="onglets" id="onglets" hidden><div></div></nav>
 <div id="feuille-zone"></div>
+<div id="hina-zone"></div>
 <div id="toast-zone"></div>
 <canvas id="confettis" hidden></canvas>
 
@@ -372,7 +403,8 @@ async function flush(){
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"){ clearTimeout(flushTimer); flush(); } });
 addEventListener("pagehide",()=>{ clearTimeout(flushTimer); flush(); });
 async function saveGame(){
-  if(S.mode==="local"){ lsSet("mp-local-game",S.game); render(); return; }
+  if(S.mode==="local"){ lsSet("mp-local-game",S.game); hinaJeu(); render(); return; }
+  hinaJeu();
   try{ await gameRef.set(clone(S.game)); } catch(e){ toast("La régie n'a pas pu enregistrer. Réessaie."); }
   render();
 }
@@ -411,7 +443,7 @@ async function demarrer(){
     rendreSiPossible();
   },()=>{clearTimeout(lent);toast("Connexion perdue avec la soirée. Recharge la page.")});
   gameRef.onSnapshot(d=>{
-    const avant=S.game; S.game=normGame(d.exists?d.data():{});
+    const avant=S.game; S.game=normGame(d.exists?d.data():{}); hinaJeu();
     if(S.game.current && S.game.current!==avant.current){ S.passage=S.game.current; if(S.mine) toast("À l'écran : "+P_(S.game.current).nom); }
     if(avant.semis.length!==S.game.semis.length && S.game.semis.length===N() && S.mine) toast("Les demi-finalistes sont annoncées !");
     rendreSiPossible();
@@ -426,7 +458,7 @@ function annoncerBingos(){
 }
 function modeLocal(raison){
   S.mode="local"; S.uid="local"; S.owner=true; S.raisonLocal=raison;
-  S.mine=lsGet("mp-local-mine"); S.game=normGame(lsGet("mp-local-game")||{});
+  S.mine=lsGet("mp-local-mine"); S.game=normGame(lsGet("mp-local-game")||{}); jeuVu=clone(S.game);
   if(S.game.current) S.passage=S.game.current;
   render();
 }
@@ -548,6 +580,7 @@ function vueAccueil(){
   const sel=S.choixAvatar||"👑";
   return `<div class="accueil">
     ${LOGO(true)}
+    <div class="hina-accueil">${persoHina("coucou")}${bulleHina("Hello, moi c'est <b>Hina</b> ! Ce soir je vais remettre ma couronne… et j'ai besoin de toi pour m'aider à trouver Miss&nbsp;France&nbsp;2027 ✨",false)}</div>
     <p class="date-soiree">Samedi 12 décembre · 21 h 10 · TF1</p>
     ${rebours()}
     <div class="etapes">
@@ -779,6 +812,7 @@ document.addEventListener("click",e=>{
     case "noter": ouvrirFeuille({mode:"noter",pass:S.passage,id}); break;
     case "fiche": ouvrirFeuille({mode:"fiche",id}); break;
     case "fermer": fermerFeuille(); break;
+    case "hinaOk": hinaFermer(); break;
     case "eclair": { const k=+t.dataset.k, cur=(S.mine.notes?.[S.passage]?.[id]||[0])[0]; patchMine({notes:{[S.passage]:{[id]:[cur===k?0:k]}}}); render(); break; }
     case "note": { const f=S.feuille, P2=P_(f.pass), n=(P2.crit||[1]).length, i=+t.dataset.i, k=+t.dataset.k; const a=[...(S.mine.notes?.[f.pass]?.[f.id]||Array(n).fill(0))]; while(a.length<n)a.push(0); a[i]=a[i]===k?0:k; patchMine({notes:{[f.pass]:{[f.id]:a}}}); renderFeuille(); render(); break; }
     case "tag": { const f=S.feuille, k=t.dataset.t, cur=!!S.mine.tags?.[f.pass]?.[f.id]?.[k]; patchMine({tags:{[f.pass]:{[f.id]:{[k]:!cur}}}}); renderFeuille(); render(); break; }
@@ -796,8 +830,8 @@ document.addEventListener("click",e=>{
       const cases=Object.assign({},S.mine.bingo?.cases||{},{[b]:on?Date.now():0}); const apres=bingoEtat(S.uid,{...S.mine,bingo:{...(S.mine.bingo||{}),cases}});
       let tb=S.mine.bingo?.t||0; if(!apres.lignes.length) tb=0; else if(!tb) tb=Date.now();
       patchMine({bingo:{cases:{[b]:on?Date.now():0},t:tb}});
-      if(apres.plein && !avant.plein){ toast("CARTON PLEIN ! 🎉 +10"); confettis(true); }
-      else if(apres.lignes.length>avant.lignes.length){ toast(avant.lignes.length?"Encore un BINGO ! +2":"BINGO ! 🎉 +5"); confettis(true); }
+      if(apres.plein && !avant.plein){ toast("CARTON PLEIN ! 🎉 +10"); confettis(true); hina("plein","choc","CARTON PLEIN ?! Les seize cases… Tu as tout vu, tout vécu. Respect 👑"); }
+      else if(apres.lignes.length>avant.lignes.length){ toast(avant.lignes.length?"Encore un BINGO ! +2":"BINGO ! 🎉 +5"); confettis(true); if(!avant.lignes.length) hina("bingo1","bravo","BINGO ! Tu as l'œil d'une vraie jurée 👏 Continue, chaque ligne en plus rapporte des points."); }
       S.bingoVu=null; render(); break; }
     case "lockBingo": g.locks.bingo=!g.locks.bingo; saveGame(); break;
     case "ceremonie": lancerCeremonie(true); break;
@@ -836,7 +870,9 @@ async function rejoindre(){
   if(S.mode==="local") lsSet("mp-local-mine",doc);
   else { try{ await meRef.set(clone(doc)); }catch(e){ S.mine=null; toast("Impossible de rejoindre la soirée. Vérifie ta connexion et réessaie."); render(); return; } }
   if(S.game.current) S.passage=S.game.current;
-  render(); toast(`Bienvenue ${nom} ✨`);
+  jeuVu=clone(S.game); render();
+  hina("bienvenue","explique",`Bienvenue <b>${nb(nom.slice(0,20))}</b> ! Note chaque passage avec mes couronnes, fais tes pronos avant l'annonce des demi-finalistes… et coche ton bingo pendant l'émission. Je compte sur toi !`);
+  hina("secret","chut","Psst… tes notes restent secrètes jusqu'à ce que l'animatrice les révèle. Alors sois franche, personne ne te juge 🤫");
 }
 async function retirerJoueuse(id){
   S.aRetirer=null;
@@ -850,6 +886,53 @@ async function retirerJoueuse(id){
   render();
 }
 
+/* ================= Hina ================= */
+/* Chaque réplique ne s'affiche qu'une fois par téléphone. Les répliques s'enchaînent dans une file. */
+const HINA_PASSAGE = {
+  portraits:["coucou","Le show commence ! Les Miss arrivent par groupes : note chacune dès son portrait et son tableau. Une couronne, c'est bof… cinq, c'est une future reine 👑"],
+  regional:["explique","Place aux costumes régionaux ! Plumes, paillettes, coiffes géantes… Note l'audace autant que la prestance."],
+  maillot:["chut","Le défilé en maillot de bain… Démarche, assurance, sourire : c'est souvent là que tout se joue 😉"],
+  discours:["stress","Les demi-finalistes prennent la parole. Fond, aisance, émotion : écoute bien, c'est le moment de vérité."],
+  finale:["emue","Plus que cinq… Elles défilent une dernière fois. Catwalk, beauté, prestance : à toi de juger."],
+};
+const persoHina = pose => `<span class="perso"><img src="img/hina/${pose}.webp" alt="Hina, Miss France 2026"><i class="eclat">✦</i><i class="eclat">✦</i><i class="eclat">✦</i></span>`;
+const motsHina = t => t.split(" ").map((m,i)=>`<span class="mot" style="animation-delay:${450+i*55}ms">${m}</span>`).join(" ");
+const bulleHina = (t,ferme=true) => `<div class="bulle"><span class="signe">Hina<small>Miss France 2026</small></span><p>${motsHina(t)}</p>${ferme?'<span class="ferme">Toucher pour fermer</span>':""}</div>`;
+const nb = t => esc(t).replace(/ /g,"&nbsp;");
+let hinaFile=[], hinaOn=false, hinaT=null, jeuVu=null;
+function hina(id,pose,texte){
+  if(lsGet("mp-hina-"+id)) return; lsSet("mp-hina-"+id,1);
+  if(id.startsWith("passage-")) hinaFile=hinaFile.filter(m=>!m.id.startsWith("passage-")); // une annonce de passage remplace la précédente
+  hinaFile.push({id,pose,texte}); if(!hinaOn) hinaSuivant();
+}
+function hinaSuivant(){
+  const z=document.getElementById("hina-zone"); clearTimeout(hinaT);
+  const m=hinaFile.shift(); if(!m){ hinaOn=false; z.innerHTML=""; return; }
+  hinaOn=true;
+  z.innerHTML=`<div class="hina" role="status"><div data-act="hinaOk">${persoHina(m.pose)}${bulleHina(m.texte)}</div></div>`;
+  hinaT=setTimeout(hinaFermer, 6500+m.texte.split(" ").length*180);
+}
+function hinaFermer(){
+  const h=document.querySelector("#hina-zone .hina"); clearTimeout(hinaT);
+  if(!h||h.classList.contains("sort")){ hinaSuivant(); return; }
+  h.classList.add("sort"); hinaT=setTimeout(hinaSuivant, matchMedia("(prefers-reduced-motion: reduce)").matches?0:380);
+}
+/* Compare l'état du jeu avec le dernier vu, et fait réagir Hina aux grands moments */
+function hinaJeu(){
+  const a=jeuVu, b=S.game; jeuVu=clone(b); if(!a||!S.mine) return;
+  const n=N(), p=S.mine.pronos||{};
+  if(!S.owner){
+    if(!a.locks.A && b.locks.A && b.semis.length<n) hina("lockA","stress","Ça y est, l'annonce des demi-finalistes commence ! Tes pronos sont verrouillés… croise les doigts 🤞");
+    if(!a.locks.B && b.locks.B && b.top5.length<5) hina("lockB","stress","Le Top 5 va tomber… j'ai le cœur qui bat pour elles !");
+    if(!a.locks.C && b.locks.C && b.final.length<5) hina("lockC","emue","C'est l'heure du verdict… Dans quelques instants, je vais devoir rendre ma couronne 🥹");
+  }
+  if(a.semis.length<n && b.semis.length===n){ const k=(p.A?.semis||[]).filter(id=>b.semis.includes(id)).length;
+    hina("semis",k>=n/2?"bravo":"choc",`Tu as trouvé <b>${k}/${n}</b> demi-finalistes ! ${k>=n/2?"Quel flair, bravo ✨":"Aïe… mais rien n'est joué, le Top 5 peut tout changer !"} Ton prono Top 5 est ouvert, vite !`); }
+  if(a.top5.length<5 && b.top5.length===5){ const k=(p.B?.top5||[]).filter(id=>b.top5.includes(id)).length;
+    hina("top5",k>=3?"bravo":"choc",`<b>${k}/5</b> finalistes trouvées ${k>=3?": tu es une vraie jurée ! 👏":"… le verdict peut encore te sauver !"} Classe-les dans l'onglet Pronos avant l'annonce.`); }
+  if(b.current && b.current!==a.current && HINA_PASSAGE[b.current]){ const [pose,t]=HINA_PASSAGE[b.current]; hina("passage-"+b.current,pose,t); }
+}
+
 /* ================= Toast, sacre, confettis ================= */
 let toastT;
 function toast(m){ const z=document.getElementById("toast-zone"); z.innerHTML=`<div class="toast" role="status">${esc(m)}</div>`; clearTimeout(toastT); toastT=setTimeout(()=>z.innerHTML="",2800); }
@@ -861,7 +944,8 @@ function lancerCeremonie(force){
   document.querySelector(".ceremonie")?.remove();
   const w=cl[0], mf=C[S.game.final[0]];
   const el=document.createElement("div"); el.className="ceremonie"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Le sacre");
-  el.innerHTML=`<div class="mf"><img src="img/${mf.id}.jpg" alt=""><div><p class="sur">Miss France 2027</p><b>${esc(mf.n)}</b><p class="doux">Miss ${esc(mf.r)}</p></div></div>
+  document.getElementById("hina-zone").innerHTML=""; hinaFile=[]; hinaOn=false; clearTimeout(hinaT);
+  el.innerHTML=`<div class="hina-sacre">${persoHina("couronne")}<q>Félicitations ${esc(mf.n)} ! Je te confie ma couronne, prends-en soin 🥹</q></div><div class="mf"><img src="img/${mf.id}.jpg" alt=""><div><p class="sur">Miss France 2027</p><b>${esc(mf.n)}</b><p class="doux">Miss ${esc(mf.r)}</p></div></div>
     <p class="titre">Miss Prono 2027</p><div class="reine">${DIADEME}${esc(w.j.avatar)}</div><p class="gagnante">${esc(w.j.name)}</p><p class="doux">${w.s.total} points · reine du flair de la soirée</p>${podiumHtml(cl)}<button class="btn" data-act="fermerCeremonie">Voir le classement complet</button>`;
   document.body.appendChild(el); confettis();
 }
