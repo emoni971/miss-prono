@@ -949,7 +949,7 @@ async function rejoindre(){
   const doc={name:nom.slice(0,20), avatar:S.choixAvatar||"👑", joinedAt:Date.now(), notes:{}, tags:{}, pronos:{}};
   S.mine=doc; lastLocalEdit=Date.now();
   if(S.mode==="local") lsSet("mp-local-mine",doc);
-  else { try{ await meRef.set(clone(doc)); }catch(e){ S.mine=null; toast("Impossible de rejoindre la soirée. Vérifie ta connexion et réessaie."); render(); return; } }
+  else { try{ await meRef.set(clone(doc)); }catch(e){ S.mine=null; console.warn(e); toast("Impossible de rejoindre ("+(e&&e.code||"erreur")+"). Ouvre le lien dans Safari ou Chrome, hors navigation privée."); render(); return; } }
   if(S.game.current) S.passage=S.game.current;
   jeuVu=clone(S.game); render();
   hina("bienvenue","explique",`Bienvenue <b>${nb(nom.slice(0,20))}</b> ! Note chaque passage avec mes couronnes, fais tes pronos avant l'annonce des demi-finalistes… et coche ton bingo pendant l'émission. Je compte sur toi !`);
