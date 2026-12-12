@@ -248,6 +248,83 @@ details.section summary{cursor:pointer;list-style:none}
 details.section summary::-webkit-details-marker{display:none}
 details.section summary::after{content:" +";color:var(--or)}
 details.section[open] summary::after{content:" –"}
+
+/* ===== Refonte « aventure » : la soirée se vit comme un parcours sur scène ===== */
+/* Projecteurs qui balaient le plateau, paillettes qui scintillent */
+.projos{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.projos i{position:absolute;top:-12vh;width:46vw;max-width:300px;height:115vh;background:linear-gradient(180deg,rgba(190,205,255,.17),rgba(190,205,255,0) 78%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);transform-origin:50% 0}
+.projos i:nth-child(1){left:-6%;animation:balaye 12s ease-in-out infinite}
+.projos i:nth-child(2){right:-6%;background:linear-gradient(180deg,rgba(244,226,174,.14),rgba(244,226,174,0) 78%);animation:balaye 14s ease-in-out -5s infinite reverse}
+@keyframes balaye{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(16deg)}}
+.paillettes{animation:brille 3.2s ease-in-out infinite alternate}
+.paillettes.deux{transform:rotate(180deg);animation-delay:-1.6s}
+@keyframes brille{from{opacity:.25}to{opacity:.8}}
+/* Entrée en scène de chaque écran */
+#vue.entre>.bloc>*,#vue.entre>.accueil>*{animation:entre .55s cubic-bezier(.2,.8,.3,1) both}
+#vue.entre>.bloc>*:nth-child(2),#vue.entre>.accueil>*:nth-child(2){animation-delay:.06s}
+#vue.entre>.bloc>*:nth-child(3),#vue.entre>.accueil>*:nth-child(3){animation-delay:.12s}
+#vue.entre>.bloc>*:nth-child(4),#vue.entre>.accueil>*:nth-child(4){animation-delay:.18s}
+#vue.entre>.bloc>*:nth-child(n+5),#vue.entre>.accueil>*:nth-child(n+5){animation-delay:.24s}
+@keyframes entre{from{opacity:0;transform:translateY(16px)}}
+/* Le chemin : actes du show, étapes des pronos */
+.chemin{position:relative;display:flex;justify-content:space-between;padding:6px 0 2px}
+.chemin::before{content:"";position:absolute;top:28px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,rgba(217,180,106,.15),var(--or) 50%,rgba(217,180,106,.15))}
+.pas{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--texte-2)}
+.pas .medaille{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--nuit-2);border:1.5px solid var(--ligne);font-family:var(--f-display);font-size:18px;font-weight:700;color:var(--or-clair);transition:transform .25s}
+.pas .lib{font-size:10.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pas.fait .medaille{border-color:var(--or)}
+.pas[aria-current="step"]{color:var(--or-clair)}
+.pas[aria-current="step"] .medaille{background:linear-gradient(160deg,var(--or-clair),var(--or) 55%,var(--or-fonce));color:var(--nuit);border-color:var(--or-clair);transform:scale(1.14);box-shadow:0 0 0 4px rgba(217,180,106,.18),0 0 26px rgba(244,226,174,.5)}
+.pas:disabled{opacity:.45}
+.pas .medaille .live{position:absolute;top:-1px;right:-1px;border:2px solid var(--nuit)}
+.pas .medaille .ok,.pas .medaille .afaire{position:absolute;bottom:-3px;right:-4px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--f-ui);font-size:10px;font-weight:800;background:var(--ok);color:var(--nuit);border:2px solid var(--nuit)}
+.pas .medaille .afaire{width:12px;height:12px;background:var(--or-clair);top:-1px;bottom:auto;right:-1px}
+/* La scène : en-tête de chaque écran */
+.scene{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 16px 16px 18px;border-radius:20px;border:1px solid var(--ligne);
+  background:radial-gradient(90% 130% at 50% -45%,rgba(244,226,174,.26),transparent 62%),linear-gradient(180deg,rgba(43,71,187,.5),rgba(14,24,73,.55))}
+.scene::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--or-clair),transparent)}
+.scene .acte{display:flex;align-items:center;gap:8px;font-family:var(--f-script);font-size:25px;line-height:1.1;color:var(--or-clair)}
+.scene h2{font-size:25px;margin-top:2px}
+.endirect{display:inline-flex;align-items:center;gap:5px;font-family:var(--f-ui);font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--direct);padding:3px 8px 3px 6px;border-radius:999px}
+.endirect .live{background:#fff;box-shadow:none;width:6px;height:6px}
+.jauge{--p:0;flex:none;position:relative;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--or-clair) calc(var(--p)*1%),rgba(255,255,255,.1) 0)}
+.jauge::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--nuit-2)}
+.jauge span{position:relative;font-family:var(--f-display);font-weight:700;font-size:21px;line-height:1;color:var(--or-clair);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
+.jauge small{font-size:12px;color:var(--texte-2)}
+.jauge.plein{box-shadow:0 0 24px rgba(244,226,174,.55)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.meta .aide{margin-left:auto}
+.gain{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--or-clair);padding:5px 10px;border-radius:999px;border:1px solid var(--ligne);background:rgba(217,180,106,.1);font-variant-numeric:tabular-nums}
+.aide{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ligne);background:var(--carte);color:var(--or-clair);font-family:var(--f-display);font-weight:700;font-size:18px}
+.consigne{font-size:13px;color:var(--texte-2);text-align:center}
+.rideau{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:40px 20px;border-radius:20px;border:1px solid var(--ligne);color:var(--texte-2);font-size:14px;
+  background:radial-gradient(70% 60% at 50% 0,rgba(244,226,174,.16),transparent 70%),repeating-linear-gradient(90deg,rgba(29,50,144,.55) 0 16px,rgba(10,18,60,.75) 16px 34px)}
+.rideau .ic{font-size:36px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
+.bandeau.direct{width:100%;text-align:left}
+.bandeau.direct .fleche{margin-left:auto;color:var(--direct);font-weight:800}
+.couronnes button svg{transition:transform .18s}
+.couronnes button:active svg{transform:scale(1.35)}
+.ligne-note.faite{background:linear-gradient(90deg,rgba(217,180,106,.13),var(--carte) 60%)}
+.onglet[aria-current="page"]::before{content:"";position:absolute;top:-1px;left:28%;right:28%;height:2px;border-radius:2px;background:var(--or-clair);box-shadow:0 0 12px var(--or)}
+.onglet[aria-current="page"] svg{filter:drop-shadow(0 0 6px rgba(244,226,174,.6))}
+/* Podium en direct */
+.estrade{position:relative;display:flex;justify-content:center;padding:22px 12px 0;border-radius:20px;overflow:hidden;border:1px solid var(--ligne);
+  background:radial-gradient(55% 75% at 50% 0,rgba(244,226,174,.28),transparent 72%),linear-gradient(180deg,rgba(43,71,187,.4),rgba(14,24,73,.2))}
+.marche.premiere .av{width:66px;height:66px;font-size:36px;border-color:var(--or);box-shadow:0 0 26px rgba(244,226,174,.55)}
+.marche .couronne{font-size:22px;line-height:1;margin-bottom:-4px;filter:drop-shadow(0 0 8px rgba(244,226,174,.7))}
+.marche.moi-m b{color:var(--or-clair)}
+/* Règles */
+.regles{display:flex;flex-direction:column;gap:12px}
+.regles>div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center}
+.regles>div>span{font-size:22px;text-align:center}
+.regles b{display:block;font-family:var(--f-display);font-size:18px;color:var(--ivoire)}
+.regles p{font-size:13px;color:var(--texte-2)}
+/* Accueil */
+.inscription{width:100%;display:flex;flex-direction:column;gap:12px}
+.inscription input{text-align:center;font-family:var(--f-display);font-size:22px;padding:12px}
+.inscription .btn{padding:16px;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.rebours.court div{min-width:74px}
+@media (prefers-reduced-motion:reduce){.projos i,.paillettes,#vue.entre *{animation:none!important}}
 /* Hina, Miss France 2026 : la guide de la soirée. Elle monte du bas de l'écran, respire, sa couronne scintille, ses mots s'écrivent un à un. */
 .hina{position:fixed;z-index:24;left:0;right:0;bottom:calc(38px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none}
 .hina>div{display:flex;align-items:flex-end;width:100%;max-width:640px;padding-inline:max(6px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-right,0px));pointer-events:auto;cursor:pointer;animation:hinaMonte .75s cubic-bezier(.22,1.35,.4,1) both}
@@ -283,7 +360,8 @@ details.section[open] summary::after{content:" –"}
 </head>
 <body>
 
-<div class="paillettes" aria-hidden="true"></div>
+<div class="projos" aria-hidden="true"><i></i><i></i></div>
+<div class="paillettes" aria-hidden="true"></div><div class="paillettes deux" aria-hidden="true"></div>
 <div class="wrap">
   <header class="top" id="top" hidden></header>
   <main id="vue"><div class="accueil"><p class="doux">Lever de rideau…</p></div></main>
@@ -336,7 +414,7 @@ const CANDIDATES = [
 const C = Object.fromEntries(CANDIDATES.map(c=>[c.id,c]));
 /* Déroulé type de l'émission. L'ordre réel est piloté en direct par l'animatrice (« À l'écran »). */
 const PASSAGES = [
- {id:"portraits",nom:"Portraits & tableaux",court:"Portraits & tableaux",qui:"all",desc:"Les Miss arrivent par groupes d'une dizaine : le portrait vidéo de chacune, puis leur tableau (années 70, XVIIIe siècle, années 2000)."},
+ {id:"portraits",nom:"Portraits & tableaux",court:"Portraits",qui:"all",desc:"Les Miss arrivent par groupes d'une dizaine : le portrait vidéo de chacune, puis leur tableau (années 70, XVIIIe siècle, années 2000)."},
  {id:"regional",nom:"Costumes régionaux",court:"Costumes",qui:"all",desc:"Le grand tableau des tenues inspirées de chaque région."},
  {id:"maillot",nom:"Défilé en maillot de bain",court:"Maillot",qui:"all",desc:"Le défilé par groupes, juste avant l'annonce des demi-finalistes."},
  {id:"discours",nom:"Discours des demi-finalistes",court:"Discours",qui:"semis",crit:["Fond","Aisance","Émotion"],desc:"Chaque demi-finaliste prend la parole quelques secondes."},
@@ -444,8 +522,7 @@ async function demarrer(){
   },()=>{clearTimeout(lent);toast("Connexion perdue avec la soirée. Recharge la page.")});
   gameRef.onSnapshot(d=>{
     const avant=S.game; S.game=normGame(d.exists?d.data():{}); hinaJeu();
-    if(S.game.current && S.game.current!==avant.current){ S.passage=S.game.current; if(S.mine) toast("À l'écran : "+P_(S.game.current).nom); }
-    if(avant.semis.length!==S.game.semis.length && S.game.semis.length===N() && S.mine) toast("Les demi-finalistes sont annoncées !");
+    if(S.game.current && S.game.current!==avant.current) S.passage=S.game.current;
     rendreSiPossible();
     if(avant.final.length<5 && S.game.final.length===5) lancerCeremonie(false);
   },()=>{});
@@ -548,11 +625,10 @@ function renderTop(){
 function renderOnglets(){
   const nav=document.getElementById("onglets"); nav.hidden=!S.mine; if(!S.mine) return;
   const prono=["A","B","C"].some(e=>{const st=etapeEtat(e);return st.dispo&&!st.ferme&&!pronoComplet(e)});
-  const items=[["noter","Noter",'<path d="M3 18 L5 7 L10 12 L12 4 L14 12 L19 7 L21 18 Z" stroke-linejoin="round"/><path d="M4 21h16"/>',false],
+  const items=[["noter","Scène",'<path d="M3 18 L5 7 L10 12 L12 4 L14 12 L19 7 L21 18 Z" stroke-linejoin="round"/><path d="M4 21h16"/>',false],
     ["pronos","Pronos",'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',prono],
     ["bingo","Bingo",'<rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/><circle cx="6.3" cy="6.3" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="17.7" cy="17.7" r="1.3" fill="currentColor"/>',false],
-    ["classement","Classement",'<path d="M4 20V13h5v7M9 20V8h6v12M15 20v-9h5v9"/><path d="M3 20h18"/>',false],
-    ["miss","Les Miss",'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/><path d="M8 14 L16 21"/>',false]];
+    ["classement","Podium",'<path d="M4 20V13h5v7M9 20V8h6v12M15 20v-9h5v9"/><path d="M3 20h18"/>',false]];
   if(S.owner) items.push(["regie","Régie",'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="8" cy="11" r="1.5" fill="currentColor"/><path d="M12 11h6"/>',false]);
   nav.firstElementChild.innerHTML=items.map(([id,l,ic,pt])=>`<button class="onglet" data-act="onglet" data-o="${id}" ${S.onglet===id?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${l}${pt&&S.onglet!==id?'<span class="pastille" aria-label="À compléter"></span>':""}</button>`).join("");
 }
@@ -562,62 +638,69 @@ function render(){
   renderTop(); renderOnglets();
   const v=document.getElementById("vue");
   if(S.mode==="chargement") return;
-  if(!S.mine){ v.innerHTML=vueAccueil(); return; }
+  if(!S.mine){ if(!v.querySelector(".accueil[data-ok]")){ v.innerHTML=vueAccueil(); entrer(v,"accueil"); } return; }
   let html="";
   if(S.mode==="local") html+=`<div class="bandeau"><span class="ic">📱</span><span>Impossible de joindre la soirée : vérifie ta connexion internet puis recharge la page. En attendant, tes notes restent sur ce téléphone.</span></div>`;
   if(S.chargeLent) html+=`<div class="bandeau"><span class="ic">⏳</span><span>La soirée met du temps à répondre. Ce que tu vois n'est peut-être pas à jour.</span></div>`;
-  const f={noter:vueNoter,pronos:vuePronos,bingo:vueBingo,classement:vueClassement,miss:vueMiss,regie:vueRegie}[S.onglet]||vueNoter;
+  const f={noter:vueNoter,pronos:vuePronos,bingo:vueBingo,classement:vueClassement,regie:vueRegie}[S.onglet]||vueNoter;
   v.innerHTML=html+f();
+  entrer(v,S.onglet+"|"+(S.onglet==="noter"?S.passage:S.onglet==="pronos"?S.etape:""));
 }
+/* L'écran ne « monte sur scène » que quand on change d'écran, pas à chaque mise à jour en direct */
+let cleVue="", entreT=null;
+function entrer(v,cle){
+  if(cle===cleVue) return; cleVue=cle;
+  v.classList.remove("entre"); void v.offsetWidth; v.classList.add("entre");
+  clearTimeout(entreT); entreT=setTimeout(()=>v.classList.remove("entre"),800);
+}
+const vib = () => { try{ if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)) navigator.vibrate(12) }catch(e){} };
+const ROMAINS=["I","II","III","IV","V"];
+function chemin(items){
+  return `<nav class="chemin">${items.map(x=>`<button class="pas ${x.fait?"fait":""}" data-act="${x.act}" ${x.data} ${x.dis?"disabled":""} ${x.actif?'aria-current="step"':""}><span class="medaille">${x.ferme?"🔒":x.num}${x.live?'<i class="live" aria-label="En direct"></i>':""}${x.fait?'<i class="ok">✓</i>':x.point?'<i class="afaire" aria-label="À faire"></i>':""}</span><span class="lib">${esc(x.label)}</span></button>`).join("")}</nav>`;
+}
+const enDirect = () => `<span class="endirect"><span class="live"></span>En direct</span>`;
+const sceneTete = (acte,titre,droite="",live=false) => `<header class="scene"><div style="min-width:0"><p class="acte">${esc(acte)}${live?enDirect():""}</p><h2>${esc(titre)}</h2></div>${droite}</header>`;
+const jauge = (a,b) => `<span class="jauge ${b&&a>=b?"plein":""}" style="--p:${b?Math.round(a/b*100):0}"><span>${a}<small>/${b}</small></span></span>`;
+const rideau = (ic,t) => `<div class="rideau"><span class="ic">${ic}</span><p>${t}</p></div>`;
+const aide = () => `<button class="aide" data-act="regles" aria-label="Les règles et les points">?</button>`;
 
 /* ================= Accueil ================= */
 function rebours(){
-  const ms=SHOW-Date.now(); if(ms<=0) return "";
-  const j=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4);
-  return `<div class="rebours" aria-label="Compte à rebours"><div><b>${j}</b><span>jours</span></div><div><b>${h}</b><span>heures</span></div><div><b>${m}</b><span>min</span></div></div>`;
+  const ms=SHOW-Date.now(); if(ms<=0) return `<div id="rebours">${enDirect()}</div>`;
+  const j=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4), s=Math.floor(ms%6e4/1e3);
+  const u=j?[[j,"jours"],[h,"heures"],[m,"min"]]:[[h,"heures"],[m,"min"],[s,"sec"]];
+  return `<div class="rebours ${j?"":"court"}" id="rebours" aria-label="Compte à rebours">${u.map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("")}</div>`;
 }
+setInterval(()=>{ const r=document.getElementById("rebours"); if(r) r.outerHTML=rebours(); },1000);
 function vueAccueil(){
   const sel=S.choixAvatar||"👑";
-  return `<div class="accueil">
+  return `<div class="accueil" data-ok>
     ${LOGO(true)}
     <div class="hina-accueil">${persoHina("coucou")}${bulleHina("Hello, moi c'est <b>Hina</b> ! Ce soir je vais remettre ma couronne… et j'ai besoin de toi pour m'aider à trouver Miss&nbsp;France&nbsp;2027 ✨",false)}</div>
-    <p class="date-soiree">Samedi 12 décembre · 21 h 10 · TF1</p>
+    <p class="date-soiree">Ce soir · 21 h 10 · TF1</p>
     ${rebours()}
-    <div class="etapes">
-      <div><span class="n">1</span><span><b>Note chaque passage</b>Portraits & tableaux, costumes, maillot… une note en couronnes, d'un seul geste.</span></div>
-      <div><span class="n">2</span><span><b>Pronos & bingo</b>Les demi-finalistes, le Top 5, le verdict… et ta grille de bingo perso à cocher pendant l'émission.</span></div>
-      <div><span class="n">3</span><span><b>Deviens Miss Prono</b>La joueuse qui prédit le mieux le verdict est couronnée à la fin.</span></div>
-    </div>
-    <div class="section" style="width:100%;text-align:left">
-      <label class="sur" for="prenom">Ton prénom</label>
-      <input type="text" id="prenom" maxlength="20" autocomplete="given-name" placeholder="Ex. Camille" value="${esc(S.prenomBrouillon||"")}">
-      <span class="sur">Ton avatar</span>
-      <div class="avatars">${AVATARS.map(a=>`<button data-act="avatar" data-a="${a}" aria-pressed="${a===sel}" aria-label="Avatar ${a}">${a}</button>`).join("")}</div>
-      <button class="btn" data-act="rejoindre">Rejoindre la soirée</button>
+    <div class="inscription">
+      <input type="text" id="prenom" maxlength="20" autocomplete="given-name" placeholder="Ton prénom" aria-label="Ton prénom" value="${esc(S.prenomBrouillon||"")}">
+      <div class="avatars" role="group" aria-label="Ton avatar">${AVATARS.map(a=>`<button data-act="avatar" data-a="${a}" aria-pressed="${a===sel}" aria-label="Avatar ${a}">${a}</button>`).join("")}</div>
+      <button class="btn" data-act="rejoindre">Entrer en scène ✨</button>
     </div>
   </div>`;
 }
 
 /* ================= Noter ================= */
 function vueNoter(){
-  const p=S.passage, P=P_(p), dispo=passageDispo(p), rev=!!S.game.revealed[p], cur=S.game.current;
-  const puces=PASSAGES.map(x=>{const d=passageDispo(x.id);return `<button class="puce" data-act="passage" data-p="${x.id}" aria-pressed="${x.id===p}" ${d?"":"disabled"}>${x.id===cur?'<span class="live" aria-label="À l\'écran"></span>':""}${!d?"🔒 ":""}${esc(x.court)}</button>`}).join("");
-  let h=`<div class="puces">${puces}</div>`;
-  if(cur && cur!==p && passageDispo(cur)) h+=`<button class="bandeau direct" data-act="passage" data-p="${cur}"><span class="live"></span><span>À l'écran maintenant : <b>${esc(P_(cur).nom)}</b>. Toucher pour y aller.</span></button>`;
-  if(!cur && SHOW-Date.now()>36e5 && p==="portraits"){ const j=Math.floor((SHOW-Date.now())/864e5); h+=`<div class="bandeau or"><span class="ic">✨</span><span>${j>0?`J-${j}`:"C'est ce soir"} avant l'émission. En attendant, découvre les Miss, fais tes pronos et jette un œil à ta grille de bingo.</span></div>`; }
-  if(!dispo){
-    return `<div class="bloc">${h}<div><p class="sur">Bientôt</p><h2>${esc(P.nom)}</h2></div><p class="doux">${esc(P.desc)}</p><div class="bandeau or"><span class="ic">⏳</span><span>S'ouvre dès que l'animatrice a saisi ${P.qui==="semis"?"les demi-finalistes":"le Top 5"}.</span></div></div>`;
-  }
-  const ids=candidatsDuPassage(p), faites=ids.filter(id=>noteOk(S.mine,p,id)!==null).length;
-  const nb=joueurs().filter(j=>j.notes?.[p] && Object.values(j.notes[p]).some(a=>Array.isArray(a)&&a.some(v=>v>0))).length;
-  h+=`<div class="entete-etape"><div style="min-width:0"><p class="sur">${p===cur?'<span class="live"></span> À l\'écran':"Passage"}</p><h2>${esc(P.nom)}</h2></div><span class="compteur">${faites}/${ids.length}</span></div>
-    <div class="barre"><i style="width:${ids.length?faites/ids.length*100:0}%"></i></div>
-    <p class="doux">${esc(P.desc)} ${P.crit?"Touche une candidate pour la noter sur 3 critères.":"Couronnes pour noter, photo pour les tags."}${rev?"":` 🤫 Notes des autres cachées jusqu'à la révélation (${nb} joueuse${nb>1?"s":""} en train de noter).`}</p>`;
-  if(rev) h+=`<div class="seg" role="group"><button data-act="vueNotes" data-v="moi" aria-pressed="${S.vueNotes==="moi"}">Mes notes</button><button data-act="vueNotes" data-v="groupe" aria-pressed="${S.vueNotes==="groupe"}">✨ Notes du groupe</button></div>`;
+  const p=S.passage, P=P_(p), dispo=passageDispo(p), rev=!!S.game.revealed[p], cur=S.game.current, idx=PASSAGES.indexOf(P);
+  let h=chemin(PASSAGES.map((x,i)=>{ const d=passageDispo(x.id), ids=candidatsDuPassage(x.id);
+    return {act:"passage",data:`data-p="${x.id}"`,num:ROMAINS[i],label:x.court,actif:x.id===p,ferme:!d,dis:!d,live:x.id===cur,fait:d&&ids.length>0&&ids.every(id=>noteOk(S.mine,x.id,id)!==null)}; }));
+  if(cur && cur!==p && passageDispo(cur)) h+=`<button class="bandeau direct" data-act="passage" data-p="${cur}"><span class="live"></span><span>En direct : <b>${esc(P_(cur).nom)}</b></span><span class="fleche">→</span></button>`;
+  if(!dispo) return `<div class="bloc">${h}${sceneTete("Acte "+ROMAINS[idx],P.nom)}${rideau("🔒",`S'ouvre à l'annonce ${P.qui==="semis"?"des demi-finalistes":"du Top 5"}`)}</div>`;
+  const ids=candidatsDuPassage(p), faites=ids.filter(id=>noteOk(S.mine,p,id)!==null).length, fini=faites===ids.length;
+  h+=sceneTete("Acte "+ROMAINS[idx],P.nom,jauge(faites,ids.length),p===cur);
+  if(rev) h+=`<div class="seg" role="group" style="align-self:center"><button data-act="vueNotes" data-v="moi" aria-pressed="${S.vueNotes==="moi"}">Mes notes</button><button data-act="vueNotes" data-v="groupe" aria-pressed="${S.vueNotes==="groupe"}">✨ Le groupe</button></div>`;
   if(rev && S.vueNotes==="groupe") return `<div class="bloc">${h}${vueGroupe(p,ids)}</div>`;
-  h+=`<div class="seg" role="group"><button data-act="filtre" data-v="toutes" aria-pressed="${S.filtre==="toutes"}">Toutes</button><button data-act="filtre" data-v="anoter" aria-pressed="${S.filtre==="anoter"}">À noter (${ids.length-faites})</button></div>`;
-  const liste=ids.filter(id=>S.filtre==="toutes"||noteOk(S.mine,p,id)===null);
-  if(!liste.length) h+=`<div class="bandeau or"><span class="ic">👑</span><span>Tout est noté pour ce passage. Bravo, jurée !</span></div>`;
+  const filtre=fini||!faites?"toutes":S.filtre;
+  if(faites && !fini) h+=`<div class="seg" role="group" style="align-self:center"><button data-act="filtre" data-v="toutes" aria-pressed="${filtre==="toutes"}">Toutes</button><button data-act="filtre" data-v="anoter" aria-pressed="${filtre==="anoter"}">À noter · ${ids.length-faites}</button></div>`;
+  const liste=ids.filter(id=>filtre==="toutes"||noteOk(S.mine,p,id)===null);
   h+=`<div class="liste">${liste.map(id=>ligneNote(C[id],p,P)).join("")}</div>`;
   return `<div class="bloc">${h}</div>`;
 }
@@ -642,81 +725,78 @@ function vueGroupe(p,ids){
 /* ================= Pronos ================= */
 function vuePronos(){
   const st={A:etapeEtat("A"),B:etapeEtat("B"),C:etapeEtat("C")};
-  const lib={A:"1 · Demi-finale",B:"2 · Top 5",C:"3 · Verdict"}; if(!lib[S.etape]) S.etape="A";
-  const puces=Object.keys(lib).map(k=>`<button class="puce" data-act="etape" data-e="${k}" aria-pressed="${k===S.etape}" ${st[k].dispo?"":"disabled"}>${st[k].ferme?"🔒 ":!st[k].dispo?"⏳ ":!pronoComplet(k)?'<span class="live" style="background:var(--or);box-shadow:none;animation:none"></span>':""}${lib[k]}</button>`).join("");
+  if(!st[S.etape]) S.etape="A";
+  const lib={A:"Demi-finale",B:"Top 5",C:"Verdict"};
+  const h=chemin(["A","B","C"].map((k,i)=>({act:"etape",data:`data-e="${k}"`,num:ROMAINS[i],label:lib[k],actif:k===S.etape,ferme:st[k].ferme,dis:!st[k].dispo,fait:!!pronoComplet(k),point:st[k].dispo&&!st[k].ferme&&!pronoComplet(k)})));
   const f={A:pronoA,B:pronoB,C:pronoC}[S.etape];
-  return `<div class="bloc"><div class="puces">${puces}</div>${f(st[S.etape])}${bareme()}</div>`;
+  return `<div class="bloc">${h}${f(st[S.etape])}</div>`;
 }
-const etatPuce = st => st.ferme?`<span class="etat ferme">🔒 Verrouillé</span>`:`<span class="etat ouvert">● Ouvert</span>`;
+const verrou = st => st.ferme?`<span class="etat ferme">🔒 Verrouillé</span>`:"";
 function pronoA(st){
   const A=S.mine.pronos?.A||{}, sel=A.semis||[], g=S.game, connu=g.semis.length===N(), n=N();
   const bons=sel.filter(id=>g.semis.includes(id)).length;
-  let h=`<div class="entete-etape"><div><p class="sur">Avant l'annonce</p><h2>Tes ${n} demi-finalistes</h2></div>${etatPuce(st)}</div>
-  <p class="doux">Choisis les ${n} Miss que tu vois passer en demi-finale, puis couronne ta Miss France parmi elles. Le badge sur chaque photo, c'est ta note moyenne. Verrouillé dès la première annonce.</p>`;
-  if(!st.ferme) h+=`<div class="ligne-btn"><button class="btn sec mini" data-act="autoA">✨ Mes ${n} meilleures notes</button>${sel.length?`<button class="btn sec mini" data-act="viderA">Tout retirer</button>`:""}</div>`;
-  h+=`<div class="entete-etape"><span class="compteur">${sel.length}/${n}</span>${connu?`<span class="resultat bon">${bons} bonne${bons>1?"s":""} réponse${bons>1?"s":""} · +${bons}</span>`:sel.length>n?`<span class="resultat rate">Retire-en ${sel.length-n}</span>`:""}</div>`;
+  let h=sceneTete("Étape I",`Tes ${n} demi-finalistes`,jauge(sel.length,n));
+  h+=`<div class="meta">${verrou(st)}${connu?`<span class="resultat bon">${bons} trouvée${bons>1?"s":""} · +${bons}</span>`:`<span class="gain">+1 / bonne</span>`}${!st.ferme?`<button class="btn sec mini" data-act="autoA">✨ Auto</button>`:""}${!st.ferme&&sel.length?`<button class="btn sec mini" data-act="viderA">Effacer</button>`:""}${aide()}</div>`;
   h+=`<div class="grille">${CANDIDATES.map(c=>{const on=sel.includes(c.id),m=moyennePerso(S.mine,c.id,PASSES_AVANT);
     return carte(c,{act:st.ferme?"fiche":"pickA",pressed:on,coche:on?"✓":"",cls:(connu&&on?(g.semis.includes(c.id)?"bon":"rate"):"")+(st.ferme&&!on?" terne":""),badge:m!==null?`<span class="badge">${fmt(m)}</span>`:"",extra:A.winner===c.id?icoReine():""})}).join("")}</div>`;
-  h+=choixGagnante("A",sel,A.winner,st.ferme,"Ta Miss France d'ouverture · +10 si elle gagne");
+  h+=choixGagnante("A",sel,A.winner,st.ferme,"+10 si elle gagne");
   return h;
 }
-function choixGagnante(et,liste,actuelle,ferme,titre){
+function choixGagnante(et,liste,actuelle,ferme,gain){
   if(!liste.length) return "";
-  return `<div class="section"><p class="sur">👑 ${titre}</p>${ferme?(actuelle?`<p><b>${esc(C[actuelle].n)}</b> · Miss ${esc(C[actuelle].r)}</p>`:`<p class="doux">Pas de choix.</p>`):`<select id="gagnante-${et}" data-act="gagnante" data-e="${et}"><option value="">Choisir ta Miss France…</option>${liste.map(id=>`<option value="${id}" ${id===actuelle?"selected":""}>Miss ${esc(C[id].r)} · ${esc(C[id].n)}</option>`).join("")}</select>`}</div>`;
+  return `<div class="section"><div class="entete-etape"><p class="sur">👑 Ta Miss France</p><span class="gain">${gain}</span></div>${ferme?(actuelle?`<p><b>${esc(C[actuelle].n)}</b> · Miss ${esc(C[actuelle].r)}</p>`:`<p class="doux">Pas de choix.</p>`):`<select id="gagnante-${et}" data-act="gagnante" data-e="${et}"><option value="">Choisir…</option>${liste.map(id=>`<option value="${id}" ${id===actuelle?"selected":""}>Miss ${esc(C[id].r)} · ${esc(C[id].n)}</option>`).join("")}</select>`}</div>`;
 }
 function pronoB(st){
-  if(!st.dispo) return `<div class="bandeau or"><span class="ic">⏳</span><span>Disponible dès l'annonce des demi-finalistes.</span></div>`;
+  if(!st.dispo) return sceneTete("Étape II","Ton Top 5")+rideau("⏳","S'ouvre à l'annonce des demi-finalistes");
   const B=S.mine.pronos?.B||{}, sel=B.top5||[], g=S.game, connu=g.top5.length===5;
-  let h=`<div class="entete-etape"><div><p class="sur">Parmi les ${N()} demi-finalistes</p><h2>Ton Top 5</h2></div>${etatPuce(st)}</div><p class="doux">+3 par finaliste trouvée. Verrouillé dès la première annonce du Top 5. Badge = ta moyenne, discours compris.</p><span class="compteur">${sel.length}/5</span>`;
+  const bons=sel.filter(id=>g.top5.includes(id)).length;
+  let h=sceneTete("Étape II","Ton Top 5",jauge(sel.length,5));
+  h+=`<div class="meta">${verrou(st)}${connu?`<span class="resultat bon">${bons} trouvée${bons>1?"s":""} · +${bons*3}</span>`:`<span class="gain">+3 par finaliste</span>`}${aide()}</div>`;
   h+=`<div class="grille">${g.semis.map(id=>{const c=C[id],on=sel.includes(id),m=moyennePerso(S.mine,id,[...PASSES_AVANT,"discours"]);return carte(c,{act:st.ferme?"fiche":"pickB",pressed:on,coche:on?"✓":"",cls:(connu&&on?(g.top5.includes(id)?"bon":"rate"):"")+(st.ferme&&!on?" terne":""),badge:m!==null?`<span class="badge">${fmt(m)}</span>`:"",extra:B.winner===id?icoReine():""})}).join("")}</div>`;
-  h+=choixGagnante("B",sel,B.winner,st.ferme,"Ta Miss France · +5 si elle gagne");
+  h+=choixGagnante("B",sel,B.winner,st.ferme,"+5 si elle gagne");
   return h;
 }
 function pronoC(st){
-  if(!st.dispo) return `<div class="bandeau or"><span class="ic">⏳</span><span>Disponible dès l'annonce du Top 5.</span></div>`;
+  if(!st.dispo) return sceneTete("Étape III","Le verdict")+rideau("⏳","S'ouvre à l'annonce du Top 5");
   const o=S.mine.pronos?.C?.order||[], g=S.game, connu=g.final.length===5;
-  let h=`<div class="entete-etape"><div><p class="sur">Le moment de vérité</p><h2>Ton classement final</h2></div>${etatPuce(st)}</div><p class="doux">Touche d'abord ta Miss France, puis la 1re dauphine, et ainsi de suite. +2 par place exacte, +5 pour la bonne Miss France.</p>`;
+  let h=sceneTete("Étape III","Le verdict",jauge(o.length,5));
+  h+=`<div class="meta">${verrou(st)}<span class="gain">+2 par place · +5 la reine</span>${aide()}</div>`;
+  if(!st.ferme && o.length<5) h+=`<p class="consigne">Touche-les dans l'ordre : ${o.length?RANGS[o.length].replace("Miss France 2027","Miss France"):"ta Miss France d'abord"}</p>`;
   h+=`<div class="grille">${g.top5.map(id=>{const i=o.indexOf(id);return carte(C[id],{act:st.ferme?"fiche":"ordre",pressed:i>=0,coche:i>=0?String(i+1):"",cls:connu&&i>=0?(g.final[i]===id?"bon":"rate"):""})}).join("")}</div>`;
   if(o.length) h+=`<div class="rangs">${o.map((id,i)=>`<div class="mini-cand">${photo(C[id])}<div style="min-width:0"><b>${RANGS[i]}</b><span class="doux">${esc(C[id].n)}</span></div>${connu?`<span class="resultat ${g.final[i]===id?"bon":"rate"}">${g.final[i]===id?"✓ +2":"✗ "+esc(C[g.final[i]].r)}</span>`:""}</div>`).join("")}</div>`;
-  if(!st.ferme && o.length) h+=`<button class="btn sec mini" data-act="viderOrdre" style="align-self:flex-start">Recommencer l'ordre</button>`;
+  if(!st.ferme && o.length) h+=`<button class="btn sec mini" data-act="viderOrdre" style="align-self:center">Recommencer</button>`;
   return h;
 }
-function bareme(){
-  return `<details class="section"><summary class="sur">Le barème</summary><div class="doux" style="display:flex;flex-direction:column;gap:6px">
-  <span><b>Demi-finale</b> · +1 par demi-finaliste trouvée, +10 si ta Miss France d'ouverture gagne.</span>
-  <span><b>Top 5</b> · +3 par finaliste trouvée, +5 si ta Miss France gagne.</span>
-  <span><b>Verdict</b> · +2 par place exacte, +5 pour la bonne Miss France.</span>
-  <span><b>Bingo</b> · +5 au premier bingo (ligne, colonne ou diagonale), +2 par ligne en plus, +10 pour le carton plein, +3 pour la première à crier bingo.</span>
-  <span>Égalité : celle qui a le mieux prédit le verdict passe devant. La meilleure est sacrée <b>Miss Prono 2027</b>.</span></div></details>`;
-}
+const REGLES = `<div class="regles">
+  <div><span>🎯</span><p><b>Demi-finale</b>+1 par demi-finaliste trouvée · +10 si ta Miss France d'ouverture gagne</p></div>
+  <div><span>✋</span><p><b>Top 5</b>+3 par finaliste trouvée · +5 si ta Miss France gagne</p></div>
+  <div><span>👑</span><p><b>Verdict</b>+2 par place exacte · +5 pour la bonne Miss France</p></div>
+  <div><span>🎱</span><p><b>Bingo</b>+5 au premier bingo · +2 par ligne en plus · +10 carton plein · +3 pour la première</p></div>
+  <div><span>⚖️</span><p><b>Égalité</b>Le meilleur verdict passe devant</p></div></div>`;
 
 /* ================= Bingo ================= */
 function vueBingo(){
   const b=bingoEtat(S.uid,S.mine), ferme=S.game.locks.bingo, prem=premiereBingo(), pts=pointsBingo(S.uid,S.mine,prem);
   const gagnantes=new Set(b.lignes.flat());
-  let h=`<div class="entete-etape"><div><p class="sur">Ta grille perso</p><h2>Le bingo de la soirée</h2></div><span class="compteur">${b.nb}/16</span></div>
-  <p class="doux">Coche une case dès que ça arrive à l'écran. Chaque joueuse a sa propre grille : pas les mêmes cases, pas dans le même ordre. Une ligne, une colonne ou une diagonale complète, c'est <b>BINGO</b>.</p>`;
-  if(ferme) h+=`<div class="bandeau or"><span class="ic">🔒</span><span>Le bingo est clos, les grilles sont figées.</span></div>`;
+  let h=sceneTete("Ta grille","Le bingo",jauge(b.nb,16));
+  h+=`<div class="meta">${ferme?'<span class="etat ferme">🔒 Clos</span>':""}<span class="gain">${b.plein?"Carton plein 🎉 · ":b.lignes.length?`${b.lignes.length} bingo${b.lignes.length>1?"s":""}${prem===S.uid?" · la 1re !":""} · `:""}+${pts} pts</span>${aide()}</div>`;
   h+=`<div class="bingo" role="group" aria-label="Ta grille de bingo">${b.g.map((id,i)=>{const it=BINGO_I[id];return `<button class="case ${gagnantes.has(i)?"gagne":""}" data-act="case" data-b="${id}" aria-pressed="${b.coche[i]}" ${ferme?"disabled":""}><span class="em">${it[1]}</span><span>${esc(it[2])}</span></button>`}).join("")}</div>`;
-  h+=`<div class="total"><span class="doux">${b.plein?"Carton plein ! 🎉":b.lignes.length?`${b.lignes.length} ligne${b.lignes.length>1?"s":""} complète${b.lignes.length>1?"s":""}${prem===S.uid?" · la première !":""}`:"Pas encore de bingo"}</span><b>+${pts}<small style="font-size:16px;color:var(--texte-2)"> pts</small></b></div>`;
   const js=joueurs().filter(j=>j.id!==S.uid);
-  if(js.length) h+=`<div class="section"><p class="sur">Les grilles des copines</p><div class="leurs">${js.map(j=>{const x=bingoEtat(j.id,j);return `<div>${avatar(j)}<b>${esc(j.name)}</b><span class="doux">${x.nb}/16${x.plein?" · carton plein 🎉":x.lignes.length?` · ${x.lignes.length} bingo${x.lignes.length>1?"s":""}${prem===j.id?" (la 1re)":""}`:""}</span></div>`}).join("")}</div></div>`;
-  h+=`<details class="section"><summary class="sur">Les points du bingo</summary><div class="doux" style="display:flex;flex-direction:column;gap:6px"><span>+5 au premier bingo, +2 par ligne en plus.</span><span>+10 pour le carton plein (les 16 cases).</span><span>+3 pour la première de la soirée à faire bingo.</span><span>On joue franc jeu : on ne coche que ce qu'on a vraiment vu ! Le bingo se fige au moment du couronnement.</span></div></details>`;
+  if(js.length) h+=`<div class="section"><p class="sur">Les copines</p><div class="leurs">${js.map(j=>{const x=bingoEtat(j.id,j);return `<div>${avatar(j)}<b>${esc(j.name)}</b><span class="doux">${x.nb}/16${x.plein?" · carton plein 🎉":x.lignes.length?` · ${x.lignes.length} bingo${x.lignes.length>1?"s":""}${prem===j.id?" (la 1re)":""}`:""}</span></div>`}).join("")}</div></div>`;
   return `<div class="bloc">${h}</div>`;
 }
 
 /* ================= Classement ================= */
 function vueClassement(){
   const cl=classement(), g=S.game, fini=g.final.length===5;
-  let h=`<div class="entete-etape"><div><p class="sur">${fini?"Résultat final":"En direct"}</p><h2>${fini?"Miss Prono 2027":"Le classement"}</h2></div>${fini?`<button class="btn mini" data-act="ceremonie">🎉 Revoir le sacre</button>`:""}</div>`;
-  if(fini && cl.length) h+=podiumHtml(cl);
-  if(!cl.length) h+=`<p class="doux">Personne n'a encore rejoint la soirée.</p>`;
-  h+=`<div class="rangs">${cl.map((x,i)=>`<div class="rang ${x.j.id===S.uid?"moi-r":""}"><span class="n">${i+1}</span>${avatar(x.j)}<div class="qui"><b>${esc(x.j.name)}</b><span class="detail">Demi ${x.s.A} · Top 5 ${x.s.B} · Verdict ${x.s.C} · Bingo ${x.s.bingo}</span></div><span class="score">${x.s.total}</span></div>`).join("")}</div>`;
-  if(!fini){ const reste=[]; if(g.semis.length<N()) reste.push("demi-finalistes"); if(g.top5.length<5) reste.push("Top 5"); reste.push("verdict"); h+=`<p class="doux">Encore à jouer : ${reste.join(", ")} et le bingo. Les points tombent à chaque annonce.</p>`; }
+  let h=sceneTete(fini?"Résultat final":"En direct",fini?"Miss Prono 2027":"Le classement",fini?`<button class="btn mini" data-act="ceremonie">🎉 Le sacre</button>`:"");
+  if(cl.length) h+=`<div class="estrade">${podiumHtml(cl)}</div>`;
+  const ligne=(x,i)=>`<div class="rang ${x.j.id===S.uid?"moi-r":""}"><span class="n">${i+1}</span>${avatar(x.j)}<div class="qui"><b>${esc(x.j.name)}</b><span class="detail" title="Demi-finale, Top 5, verdict, bingo">🎯 ${x.s.A} · ✋ ${x.s.B} · 👑 ${x.s.C} · 🎱 ${x.s.bingo}</span></div><span class="score">${x.s.total}</span></div>`;
+  h+=`<div class="rangs">${cl.map(ligne).join("")}</div>`;
   const jury=juryCopines();
   if(jury){
     const t5=jury.slice(0,5); const vus=fini?t5.filter(x=>g.top5.includes(x.id)).length:null;
-    h+=`<div class="section"><p class="sur">⚖️ Le jury des copines</p><p class="doux">Le Top 5 selon vos notes moyennes (passages révélés).${fini?` Vous aviez vu juste sur ${vus}/5 finalistes${jury[0].id===g.final[0]?", et sur Miss France !":"."}`:""}</p><div class="rangs">${t5.map((x,i)=>`<div class="mini-cand">${photo(C[x.id])}<div style="min-width:0"><b>${i+1}. ${esc(C[x.id].n)}</b><span class="doux">Miss ${esc(C[x.id].r)}</span></div><span class="moy">${fmt(x.m)}</span></div>`).join("")}</div></div>`;
+    h+=`<div class="section"><p class="sur">⚖️ Le jury des copines</p>${fini?`<p class="doux">Vu juste sur ${vus}/5 finalistes${jury[0].id===g.final[0]?", et sur Miss France !":"."}</p>`:""}<div class="rangs">${t5.map((x,i)=>`<div class="mini-cand">${photo(C[x.id])}<div style="min-width:0"><b>${i+1}. ${esc(C[x.id].n)}</b><span class="doux">Miss ${esc(C[x.id].r)}</span></div><span class="moy">${fmt(x.m)}</span></div>`).join("")}</div></div>`;
   }
   if(etapeEtat("A").ferme){
     const js=joueurs();
@@ -726,15 +806,7 @@ function vueClassement(){
 }
 function podiumHtml(cl){
   const ord=[cl[1],cl[0],cl[2]], haut=[64,90,46];
-  return `<div class="podium" style="margin:8px auto 0">${ord.map((x,i)=>x?`<div class="marche">${avatar(x.j)}<b>${esc(x.j.name)}</b><small>${x.s.total} pts</small><div class="socle" style="height:${haut[i]}px">${[2,1,3][i]}</div></div>`:`<div></div>`).join("")}</div>`;
-}
-
-/* ================= Les Miss ================= */
-function vueMiss(){
-  return `<div class="bloc"><div><p class="sur">Samedi 12 décembre 2026 · Futuroscope</p><h2>Les 31 candidates</h2></div>
-  <p class="doux">Touche une candidate pour lire sa fiche et revoir tes notes. Âges au moment de l'élection régionale.</p>
-  <div class="grille">${CANDIDATES.map(c=>{const m=moyennePerso(S.mine,c.id,PASSAGES.map(p=>p.id));return carte(c,{act:"fiche",badge:`<span class="badge ${m===null?"vide":""}">${m===null?c.a+" ans":fmt(m)}</span>`})}).join("")}</div>
-  <p class="doux">Portraits officiels Miss France 2027 (via 20 Minutes). Infos : Wikipédia, TV Magazine, Orange.</p></div>`;
+  return `<div class="podium" style="margin:8px auto 0">${ord.map((x,i)=>x?`<div class="marche ${i===1?"premiere":""} ${x.j.id===S.uid?"moi-m":""}">${i===1?'<span class="couronne">👑</span>':""}${avatar(x.j)}<b>${esc(x.j.name)}</b><small>${x.s.total} pts</small><div class="socle" style="height:${haut[i]}px">${[2,1,3][i]}</div></div>`:`<div></div>`).join("")}</div>`;
 }
 
 /* ================= Régie ================= */
@@ -742,23 +814,23 @@ function vueRegie(){
   if(!S.owner) return `<p class="doux">Réservé à l'animatrice.</p>`;
   const g=S.game, R=S.regie, n=N(), js=joueurs();
   if(!R.semis) R.semis=[...g.semis]; if(!R.top5) R.top5=[...g.top5]; if(!R.annonce) R.annonce=[...g.final].reverse();
-  let h=`<div><p class="sur">Coulisses</p><h2>La régie</h2><p class="doux">Toi seule vois cet onglet. Suis l'émission étape par étape : les verrous, les révélations et les points se gèrent tout seuls.</p></div>`;
-  h+=`<div class="section"><p class="sur"><span class="live"></span> À l'écran maintenant</p><p class="doux">Indique le passage en cours : l'onglet Noter de tout le monde bascule dessus.</p><div class="choix">${PASSAGES.map(p=>`<button class="puce" data-act="current" data-p="${p.id}" aria-pressed="${g.current===p.id}">${esc(p.court)}</button>`).join("")}</div>${g.semis.length<n||g.top5.length<5?`<p class="doux">Discours et Top 5 : tu peux les mettre à l'écran à tout moment, mais la notation ne s'ouvre qu'une fois ${g.semis.length<n?"les demi-finalistes validées":"le Top 5 validé"} plus bas (l'appli doit savoir qui noter).</p>`:""}</div>`;
-  h+=`<div class="section"><p class="sur">Demi-finale à 12 ou à 15 ?</p><p class="doux">L'an dernier, elles étaient 12. Ajuste si l'émission annonce autre chose${g.locks.A?" (pronos déjà verrouillés : les joueuses gardent leurs choix, seuls les premiers comptent)":""}.</p><div class="seg"><button data-act="taille" data-v="12" aria-pressed="${n===12}">12</button><button data-act="taille" data-v="15" aria-pressed="${n===15}">15</button></div></div>`;
-  h+=`<div class="section"><div class="entete-etape"><p class="sur">1 · Annonce des demi-finalistes</p><span class="compteur">${R.semis.length}/${n}</span></div><p class="doux">Touche-les au fur et à mesure de l'annonce. La première touche verrouille les pronos d'ouverture.</p><div class="grille">${CANDIDATES.map(c=>{const on=R.semis.includes(c.id);return carte(c,{act:"rSemi",pressed:on,coche:on?"✓":""})}).join("")}</div><button class="btn" data-act="validerSemis" ${R.semis.length===n?"":"disabled"}>Valider les ${n} demi-finalistes</button></div>`;
+  let h=`<div><p class="sur">Coulisses</p><h2>La régie</h2></div>`;
+  h+=`<div class="section"><p class="sur"><span class="live"></span> À l'écran maintenant</p><div class="choix">${PASSAGES.map(p=>`<button class="puce" data-act="current" data-p="${p.id}" aria-pressed="${g.current===p.id}">${esc(p.court)}</button>`).join("")}</div>${g.semis.length<n||g.top5.length<5?`<p class="doux">La notation ${g.semis.length<n?"du discours s'ouvre une fois les demi-finalistes validées":"du Top 5 s'ouvre une fois le Top 5 validé"} plus bas.</p>`:""}</div>`;
+  h+=`<div class="section"><p class="sur">Demi-finale à 12 ou à 15 ?</p><div class="seg"><button data-act="taille" data-v="12" aria-pressed="${n===12}">12</button><button data-act="taille" data-v="15" aria-pressed="${n===15}">15</button></div></div>`;
+  h+=`<div class="section"><div class="entete-etape"><p class="sur">1 · Annonce des demi-finalistes</p><span class="compteur">${R.semis.length}/${n}</span></div><p class="doux">La première touche verrouille les pronos.</p><div class="grille">${CANDIDATES.map(c=>{const on=R.semis.includes(c.id);return carte(c,{act:"rSemi",pressed:on,coche:on?"✓":""})}).join("")}</div><button class="btn" data-act="validerSemis" ${R.semis.length===n?"":"disabled"}>Valider les ${n} demi-finalistes</button></div>`;
   if(g.semis.length===n){
-    h+=`<div class="section"><div class="entete-etape"><p class="sur">2 · Annonce du Top 5</p><span class="compteur">${R.top5.length}/5</span></div><p class="doux">La première touche verrouille les pronos Top 5.</p><div class="grille">${g.semis.map(id=>{const on=R.top5.includes(id);return carte(C[id],{act:"rTop5",pressed:on,coche:on?"✓":""})}).join("")}</div><button class="btn" data-act="validerTop5" ${R.top5.length===5?"":"disabled"}>Valider le Top 5</button></div>`;
+    h+=`<div class="section"><div class="entete-etape"><p class="sur">2 · Annonce du Top 5</p><span class="compteur">${R.top5.length}/5</span></div><p class="doux">La première touche verrouille les pronos.</p><div class="grille">${g.semis.map(id=>{const on=R.top5.includes(id);return carte(C[id],{act:"rTop5",pressed:on,coche:on?"✓":""})}).join("")}</div><button class="btn" data-act="validerTop5" ${R.top5.length===5?"":"disabled"}>Valider le Top 5</button></div>`;
   }
   if(g.top5.length===5){
-    h+=`<div class="section"><p class="sur">3 · Le verdict</p><p class="doux">Touche dans l'ordre de l'annonce : d'abord la 4e dauphine, puis la 3e, la 2e, la 1re. La dernière restante est Miss France.</p><div class="grille">${g.top5.map(id=>{const i=R.annonce.indexOf(id);return carte(C[id],{act:"rAnnonce",pressed:i>=0,coche:i>=0?String(5-i):""})}).join("")}</div>
+    h+=`<div class="section"><p class="sur">3 · Le verdict</p><p class="doux">Dans l'ordre de l'annonce : 4e dauphine d'abord.</p><div class="grille">${g.top5.map(id=>{const i=R.annonce.indexOf(id);return carte(C[id],{act:"rAnnonce",pressed:i>=0,coche:i>=0?String(5-i):""})}).join("")}</div>
     ${R.annonce.length?`<div class="rangs">${R.annonce.map((id,i)=>`<div class="mini-cand">${photo(C[id])}<div><b>${RANGS[4-i]}</b><span class="doux">${esc(C[id].n)}</span></div></div>`).join("")}</div>`:""}
     <div class="ligne-btn"><button class="btn" data-act="validerFinal" ${R.annonce.length===5?"":"disabled"}>👑 Couronner et lancer le sacre</button>${R.annonce.length?`<button class="btn sec mini" data-act="viderAnnonce">Recommencer</button>`:""}</div></div>`;
   }
-  { const prem=premiereBingo(); h+=`<div class="section"><div class="entete-etape"><p class="sur">Bingo</p><button class="btn sec mini" data-act="lockBingo">${g.locks.bingo?"🔓 Rouvrir":"🔒 Clore le bingo"}</button></div><p class="doux">Chaque joueuse coche sa grille elle-même. Le bingo se clôt tout seul quand tu couronnes Miss France.</p><div class="leurs">${js.map(j=>{const x=bingoEtat(j.id,j);return `<div>${avatar(j)}<b>${esc(j.name)}</b><span class="doux">${x.nb}/16 · ${x.plein?"carton plein":x.lignes.length+" ligne"+(x.lignes.length>1?"s":"")}${prem===j.id?" · 1re":""}</span></div>`}).join("")||'<span class="doux">Personne pour l\'instant.</span>'}</div></div>`; }
+  { const prem=premiereBingo(); h+=`<div class="section"><div class="entete-etape"><p class="sur">Bingo</p><button class="btn sec mini" data-act="lockBingo">${g.locks.bingo?"🔓 Rouvrir":"🔒 Clore le bingo"}</button></div><div class="leurs">${js.map(j=>{const x=bingoEtat(j.id,j);return `<div>${avatar(j)}<b>${esc(j.name)}</b><span class="doux">${x.nb}/16 · ${x.plein?"carton plein":x.lignes.length+" ligne"+(x.lignes.length>1?"s":"")}${prem===j.id?" · 1re":""}</span></div>`}).join("")||'<span class="doux">Personne pour l\'instant.</span>'}</div></div>`; }
   h+=`<details class="section"><summary class="sur">Réglages manuels</summary>
-    <p class="doux">Révéler les notes du groupe (fait automatiquement à chaque annonce) :</p><div class="choix">${PASSAGES.map(p=>`<button class="puce" data-act="reveler" data-p="${p.id}" aria-pressed="${!!g.revealed[p.id]}">${g.revealed[p.id]?"🔓":"🔒"} ${esc(p.court)}</button>`).join("")}</div>
-    <p class="doux">Verrous des pronos :</p><div class="choix">${[["A","Demi-finale"],["B","Top 5"],["C","Verdict"]].map(([e,l])=>`<button class="puce" data-act="lock" data-e="${e}" aria-pressed="${!!g.locks[e]}">${g.locks[e]?"🔒":"🔓"} ${l}</button>`).join("")}</div></details>`;
-  h+=`<div class="section"><p class="sur">Joueuses inscrites · ${js.length}</p><div class="leurs">${js.map(j=>`<div style="justify-content:space-between"><span style="display:flex;align-items:center;gap:8px;min-width:0">${avatar(j)}<b>${esc(j.name)}</b>${j.id===S.uid?'<span class="doux">(toi)</span>':""}</span>${S.aRetirer===j.id?`<span class="ligne-btn"><button class="btn mini" data-act="retirerOk" data-id="${esc(j.id)}">Oui, retirer</button><button class="btn sec mini" data-act="retirerNon">Annuler</button></span>`:`<button class="btn sec mini" data-act="retirer" data-id="${esc(j.id)}">Retirer</button>`}</div>`).join("")||'<span class="doux">Personne pour l\'instant.</span>'}</div><p class="doux">Retirer une joueuse efface son profil, ses notes et ses pronos. Pratique pour les comptes de test.</p></div>`;
+    <p class="doux">Notes du groupe</p><div class="choix">${PASSAGES.map(p=>`<button class="puce" data-act="reveler" data-p="${p.id}" aria-pressed="${!!g.revealed[p.id]}">${g.revealed[p.id]?"🔓":"🔒"} ${esc(p.court)}</button>`).join("")}</div>
+    <p class="doux">Verrous des pronos</p><div class="choix">${[["A","Demi-finale"],["B","Top 5"],["C","Verdict"]].map(([e,l])=>`<button class="puce" data-act="lock" data-e="${e}" aria-pressed="${!!g.locks[e]}">${g.locks[e]?"🔒":"🔓"} ${l}</button>`).join("")}</div></details>`;
+  h+=`<div class="section"><p class="sur">Joueuses inscrites · ${js.length}</p><div class="leurs">${js.map(j=>`<div style="justify-content:space-between"><span style="display:flex;align-items:center;gap:8px;min-width:0">${avatar(j)}<b>${esc(j.name)}</b>${j.id===S.uid?'<span class="doux">(toi)</span>':""}</span>${S.aRetirer===j.id?`<span class="ligne-btn"><button class="btn mini" data-act="retirerOk" data-id="${esc(j.id)}">Oui, retirer</button><button class="btn sec mini" data-act="retirerNon">Annuler</button></span>`:`<button class="btn sec mini" data-act="retirer" data-id="${esc(j.id)}">Retirer</button>`}</div>`).join("")||'<span class="doux">Personne pour l\'instant.</span>'}</div><p class="doux">Retirer efface son profil, ses notes et ses pronos.</p></div>`;
   return `<div class="bloc">${h}</div>`;
 }
 
@@ -767,12 +839,20 @@ function ouvrirFeuille(f){ S.feuille=f; renderFeuille(); }
 function fermerFeuille(silencieux){ S.feuille=null; document.getElementById("feuille-zone").innerHTML=""; if(!silencieux) render(); }
 function renderFeuille(){
   const z=document.getElementById("feuille-zone"), f=S.feuille; if(!f||!S.mine){z.innerHTML="";return}
+  const ancienne=z.querySelector(".feuille"), defil=ancienne?ancienne.scrollTop:0;
+  ecrireFeuille(z,f);
+  if(ancienne){ const nv=z.querySelector(".feuille"); if(nv){ nv.style.animation="none"; nv.scrollTop=defil; } }
+}
+function ecrireFeuille(z,f){
+  if(f.mode==="regles"){
+    z.innerHTML=`<div class="voile" data-act="fermer"></div><div class="feuille" role="dialog" aria-modal="true" aria-label="Les règles"><div><div class="poignee"></div><h3>Les points</h3>${REGLES}<button class="btn" data-act="fermer">C'est parti</button></div></div>`;
+    return;
+  }
   if(f.mode==="profil"){
     z.innerHTML=`<div class="voile" data-act="fermer"></div><div class="feuille" role="dialog" aria-modal="true" aria-label="Mon profil"><div><div class="poignee"></div><h3>Mon profil</h3>
       <label class="sur" for="profil-nom">Prénom</label><input type="text" id="profil-nom" maxlength="20" value="${esc(f.nomBrouillon??S.mine.name)}">
       <span class="sur">Avatar</span><div class="avatars">${AVATARS.map(a=>`<button data-act="profilAvatar" data-a="${a}" aria-pressed="${a===f.avatar}" aria-label="Avatar ${a}">${a}</button>`).join("")}</div>
-      <div class="nav-fiche"><button class="btn sec" data-act="fermer">Annuler</button><button class="btn" data-act="profilOk">Enregistrer</button></div>
-      <p class="doux">Tout est enregistré en ligne au fur et à mesure : tu peux fermer l'appli et la rouvrir sur ce même téléphone, avec le même navigateur, rien ne se perd.</p></div></div>`;
+      <div class="nav-fiche"><button class="btn sec" data-act="fermer">Annuler</button><button class="btn" data-act="profilOk">Enregistrer</button></div></div></div>`;
     return;
   }
   const c=C[f.id];
@@ -784,7 +864,7 @@ function renderFeuille(){
     const P=P_(f.pass), crit=P.crit||["Ta note"], a=S.mine.notes?.[f.pass]?.[f.id]||crit.map(()=>0), v=noteOk(S.mine,f.pass,f.id), tg=S.mine.tags?.[f.pass]?.[f.id]||{};
     corps=`<div class="filet"></div><p class="sur">${esc(P.nom)}</p>
       ${crit.map((cr,i)=>`<div class="critere"><span>${esc(cr)}</span><div class="couronnes gros" role="group" aria-label="${esc(cr)}">${[1,2,3,4,5].map(k=>`<button class="${(a[i]||0)>=k?"on":""}" data-act="note" data-i="${i}" data-k="${k}" aria-label="${esc(cr)} ${k} sur 5">${CROWN}</button>`).join("")}</div></div>`).join("")}
-      <div class="total"><span class="doux">Ta note</span><b>${v!==null?fmt(v):"–"}<small style="font-size:16px;color:var(--texte-2)"> /10</small></b></div>
+      <div class="total"><span class="sur">Ta note</span><b>${v!==null?fmt(v):"–"}<small style="font-size:16px;color:var(--texte-2)"> /10</small></b></div>
       <div class="tags">${TAGS.map(([k,l])=>`<button class="tag" data-act="tag" data-t="${k}" aria-pressed="${!!tg[k]}">${l}</button>`).join("")}</div>
       <div class="nav-fiche"><button class="btn sec" data-act="precedente">← Précédente</button><button class="btn" data-act="suivante">Suivante →</button></div>`;
   } else corps=`<button class="btn sec" data-act="fermer">Fermer</button>`;
@@ -792,7 +872,7 @@ function renderFeuille(){
 }
 function bougerFeuille(d){
   const ids=candidatsDuPassage(S.feuille.pass); let i=ids.indexOf(S.feuille.id)+d;
-  if(i<0||i>=ids.length){ fermerFeuille(); if(d>0) toast("Passage noté jusqu'au bout ✨"); return; }
+  if(i<0||i>=ids.length){ fermerFeuille(); if(d>0) toast("Acte bouclé 👑"); return; }
   S.feuille.id=ids[i]; renderFeuille(); document.querySelector(".feuille")?.scrollTo(0,0);
 }
 
@@ -802,9 +882,9 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("[data-act]"); if(!t||t.tagName==="SELECT") return;
   const act=t.dataset.act, id=t.dataset.id, P=S.mine?.pronos||{}, g=S.game;
   switch(act){
-    case "avatar": S.choixAvatar=t.dataset.a; S.prenomBrouillon=document.getElementById("prenom")?.value||""; render(); break;
+    case "avatar": S.choixAvatar=t.dataset.a; document.querySelectorAll('[data-act="avatar"]').forEach(b=>b.setAttribute("aria-pressed",b===t)); vib(); break;
     case "rejoindre": rejoindre(); break;
-    case "onglet": S.onglet=t.dataset.o; S.aRetirer=null; render(); scrollTo(0,0); break;
+    case "onglet": S.onglet=t.dataset.o; S.aRetirer=null; render(); scrollTo(0,0); vib(); break;
     case "passage": S.passage=t.dataset.p; render(); break;
     case "vueNotes": S.vueNotes=t.dataset.v; render(); break;
     case "filtre": S.filtre=t.dataset.v; render(); break;
@@ -813,8 +893,9 @@ document.addEventListener("click",e=>{
     case "fiche": ouvrirFeuille({mode:"fiche",id}); break;
     case "fermer": fermerFeuille(); break;
     case "hinaOk": hinaFermer(); break;
-    case "eclair": { const k=+t.dataset.k, cur=(S.mine.notes?.[S.passage]?.[id]||[0])[0]; patchMine({notes:{[S.passage]:{[id]:[cur===k?0:k]}}}); render(); break; }
-    case "note": { const f=S.feuille, P2=P_(f.pass), n=(P2.crit||[1]).length, i=+t.dataset.i, k=+t.dataset.k; const a=[...(S.mine.notes?.[f.pass]?.[f.id]||Array(n).fill(0))]; while(a.length<n)a.push(0); a[i]=a[i]===k?0:k; patchMine({notes:{[f.pass]:{[f.id]:a}}}); renderFeuille(); render(); break; }
+    case "regles": ouvrirFeuille({mode:"regles"}); break;
+    case "eclair": { const k=+t.dataset.k, cur=(S.mine.notes?.[S.passage]?.[id]||[0])[0]; patchMine({notes:{[S.passage]:{[id]:[cur===k?0:k]}}}); vib(); render(); break; }
+    case "note": { const f=S.feuille, P2=P_(f.pass), n=(P2.crit||[1]).length, i=+t.dataset.i, k=+t.dataset.k; const a=[...(S.mine.notes?.[f.pass]?.[f.id]||Array(n).fill(0))]; while(a.length<n)a.push(0); a[i]=a[i]===k?0:k; patchMine({notes:{[f.pass]:{[f.id]:a}}}); vib(); renderFeuille(); render(); break; }
     case "tag": { const f=S.feuille, k=t.dataset.t, cur=!!S.mine.tags?.[f.pass]?.[f.id]?.[k]; patchMine({tags:{[f.pass]:{[f.id]:{[k]:!cur}}}}); renderFeuille(); render(); break; }
     case "suivante": bougerFeuille(1); break;
     case "precedente": bougerFeuille(-1); break;
@@ -829,7 +910,7 @@ document.addEventListener("click",e=>{
     case "case": { if(g.locks.bingo) return; const b=t.dataset.b, avant=bingoEtat(S.uid,S.mine), on=!S.mine.bingo?.cases?.[b];
       const cases=Object.assign({},S.mine.bingo?.cases||{},{[b]:on?Date.now():0}); const apres=bingoEtat(S.uid,{...S.mine,bingo:{...(S.mine.bingo||{}),cases}});
       let tb=S.mine.bingo?.t||0; if(!apres.lignes.length) tb=0; else if(!tb) tb=Date.now();
-      patchMine({bingo:{cases:{[b]:on?Date.now():0},t:tb}});
+      patchMine({bingo:{cases:{[b]:on?Date.now():0},t:tb}}); vib();
       if(apres.plein && !avant.plein){ toast("CARTON PLEIN ! 🎉 +10"); confettis(true); hina("plein","choc","CARTON PLEIN ?! Les seize cases… Tu as tout vu, tout vécu. Respect 👑"); }
       else if(apres.lignes.length>avant.lignes.length){ toast(avant.lignes.length?"Encore un BINGO ! +2":"BINGO ! 🎉 +5"); confettis(true); if(!avant.lignes.length) hina("bingo1","bravo","BINGO ! Tu as l'œil d'une vraie jurée 👏 Continue, chaque ligne en plus rapporte des points."); }
       S.bingoVu=null; render(); break; }
@@ -843,9 +924,9 @@ document.addEventListener("click",e=>{
     case "current": g.current=g.current===t.dataset.p?"":t.dataset.p; if(g.current) S.passage=g.current; saveGame(); break;
     case "taille": g.taille=+t.dataset.v; S.regie.semis=S.regie.semis?.slice(0,g.taille); saveGame(); break;
     case "rSemi": { const s=S.regie.semis, i=s.indexOf(id); if(i>=0) s.splice(i,1); else if(s.length<N()) s.push(id); lockAuto("A"); render(); break; }
-    case "validerSemis": g.semis=[...S.regie.semis]; g.locks.A=true; g.top5=g.top5.filter(x=>g.semis.includes(x)); PASSES_AVANT.forEach(p=>g.revealed[p]=true); g.current="discours"; S.regie.top5=null; S.passage="discours"; saveGame(); toast("Demi-finalistes annoncées ! Pronos Top 5 ouverts."); break;
+    case "validerSemis": g.semis=[...S.regie.semis]; g.locks.A=true; g.top5=g.top5.filter(x=>g.semis.includes(x)); PASSES_AVANT.forEach(p=>g.revealed[p]=true); g.current="discours"; S.regie.top5=null; S.passage="discours"; saveGame(); break;
     case "rTop5": { const s=S.regie.top5, i=s.indexOf(id); if(i>=0) s.splice(i,1); else if(s.length<5) s.push(id); lockAuto("B"); render(); break; }
-    case "validerTop5": g.top5=[...S.regie.top5]; g.locks.B=true; g.revealed.discours=true; g.current="finale"; S.regie.annonce=null; S.passage="finale"; saveGame(); toast("Top 5 annoncé ! À vous le verdict."); break;
+    case "validerTop5": g.top5=[...S.regie.top5]; g.locks.B=true; g.revealed.discours=true; g.current="finale"; S.regie.annonce=null; S.passage="finale"; saveGame(); break;
     case "rAnnonce": { const s=S.regie.annonce, i=s.indexOf(id); if(i>=0) s.splice(i,1); else if(s.length<5) s.push(id); if(s.length===4){ const reste=g.top5.find(x=>!s.includes(x)); if(reste) s.push(reste); } lockAuto("C"); render(); break; }
     case "viderAnnonce": S.regie.annonce=[]; render(); break;
     case "validerFinal": g.final=[...S.regie.annonce].reverse(); g.locks.C=true; g.locks.bingo=true; g.revealed.finale=true; saveGame(); lancerCeremonie(true); break;
@@ -896,8 +977,8 @@ const HINA_PASSAGE = {
   finale:["emue","Plus que cinq… Elles défilent une dernière fois. Catwalk, beauté, prestance : à toi de juger."],
 };
 const persoHina = pose => `<span class="perso"><img src="img/hina/${pose}.webp" alt="Hina, Miss France 2026"><i class="eclat">✦</i><i class="eclat">✦</i><i class="eclat">✦</i></span>`;
-const motsHina = t => t.split(" ").map((m,i)=>`<span class="mot" style="animation-delay:${450+i*55}ms">${m}</span>`).join(" ");
-const bulleHina = (t,ferme=true) => `<div class="bulle"><span class="signe">Hina<small>Miss France 2026</small></span><p>${motsHina(t)}</p>${ferme?'<span class="ferme">Toucher pour fermer</span>':""}</div>`;
+const motsHina = t => t.replace(/ ([!?:;»])/g,"\u00a0$1").split(" ").map((m,i)=>`<span class="mot" style="animation-delay:${450+i*55}ms">${m}</span>`).join(" ");
+const bulleHina = (t,ferme=true) => `<div class="bulle"><span class="signe">Hina<small>Miss France 2026</small></span><p>${motsHina(t)}</p></div>`;
 const nb = t => esc(t).replace(/ /g,"&nbsp;");
 let hinaFile=[], hinaOn=false, hinaT=null, jeuVu=null;
 function hina(id,pose,texte){
